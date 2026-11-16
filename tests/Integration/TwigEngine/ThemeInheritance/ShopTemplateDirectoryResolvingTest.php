@@ -25,7 +25,7 @@ final class ShopTemplateDirectoryResolvingTest extends IntegrationTestCase
     private const PARENT_THEME = 'parentTheme';
     private const CHILD_THEME = 'childTheme';
     private const CHILD_THEME_WITHOUT_TEMPLATES = 'childThemeWithoutTemplates';
-    private const PARENT_THEME_TEMPLATE_DIRECTORY = '/Fixtures/shop/source/Application/views/parentTheme/tpl/';
+    private const PARENT_THEME_TEMPLATE_DIRECTORY = '/Fixtures/vendor/parentTheme/tpl/';
     private const TEMPLATE_IN_PARENT_THEME = 'template-in-parent-theme.html.twig';
     private const TEMPLATE_IN_CHILD_THEME = 'template-in-child-theme.html.twig';
     private const TEMPLATE_IN_BOTH_THEMES = 'template-in-both-themes.html.twig';
