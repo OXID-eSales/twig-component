@@ -30,7 +30,7 @@ final class IncludeWidgetExtensionTest extends TestCase
     public function testIncludeWidget(): void
     {
         $widgetControl = $this->createStub(WidgetControl::class);
-        $widgetControl->method('buildWidgetResponse')->willReturn(new Response('html'));
+        $widgetControl->method('buildIncludedWidgetResponse')->willReturn(new Response('html'));
         Registry::set(WidgetControl::class, $widgetControl);
 
         $actual = $this->includeWidgetExtension->includeWidget(['cl' => 'oxwTagCloud', 'blShowTags' => 1]);
