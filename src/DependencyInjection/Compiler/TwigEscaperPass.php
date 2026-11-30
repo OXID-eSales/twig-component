@@ -16,10 +16,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class TwigEscaperPass implements CompilerPassInterface
 {
-    /**
-     * @param ContainerBuilder $container
-     */
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         if (false === $container->hasDefinition('twig')) {
             return;
