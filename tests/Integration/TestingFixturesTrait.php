@@ -94,7 +94,7 @@ trait TestingFixturesTrait
 
     private function getThemeFixtureDirectory(string $themeId): string
     {
-        return "{$this->getShopSourceFixtureDirectory()}Application/views/$themeId";
+        return "{$this->getFixturesDirectory()}/vendor/$themeId";
     }
 
     private function installModuleFixture(string $moduleId): void
