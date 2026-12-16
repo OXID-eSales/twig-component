@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace OxidEsales\Twig\Tests\Integration\TwigEngine\TemplateChainSorting;
 
-use org\bovigo\vfs\vfsStream;
 use OxidEsales\EshopCommunity\Internal\Framework\Templating\TemplateEngineInterface;
 use OxidEsales\EshopCommunity\Internal\Transition\Utility\BasicContextInterface;
 use OxidEsales\EshopCommunity\Tests\ContainerTrait;
@@ -17,6 +16,7 @@ use OxidEsales\Twig\Tests\Integration\TestingFixturesTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Filesystem\Path;
 
 #[RunTestsInSeparateProcesses]
 final class ModulesTemplateChainSortingTest extends TestCase
@@ -266,7 +266,12 @@ final class ModulesTemplateChainSortingTest extends TestCase
             $template
         );
         file_put_contents(
-            vfsStream::url("configuration/shops/{$this->context->getDefaultShopId()}/template_extension_chain.yaml"),
+            Path::join(
+                $this->context->getProjectConfigurationDirectory(),
+                'shops',
+                (string) $this->context->getDefaultShopId(),
+                'template_extension_chain.yaml'
+            ),
             $templateExtensions
         );
     }

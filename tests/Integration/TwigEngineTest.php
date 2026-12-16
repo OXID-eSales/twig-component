@@ -9,18 +9,20 @@ declare(strict_types=1);
 
 namespace OxidEsales\Twig\Tests\Integration;
 
-use org\bovigo\vfs\vfsStream;
+use OxidEsales\EshopCommunity\Tests\TemporaryDirectoryTrait;
 use OxidEsales\Twig\Resolver\TemplateChain\TemplateChainResolverInterface;
 use OxidEsales\Twig\TwigEngine;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
+use Symfony\Component\Filesystem\Path;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 
 final class TwigEngineTest extends TestCase
 {
     use ProphecyTrait;
+    use TemporaryDirectoryTrait;
 
     private ObjectProphecy|TemplateChainResolverInterface|null $templateChainResolver = null;
     private string $extension = 'html.twig';
@@ -31,11 +33,8 @@ final class TwigEngineTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $templateDir = vfsStream::setup($this->getTemplateDir());
-        $this->templatePath = vfsStream::newFile(
-            $this->getTemplateName()
-        )->at($templateDir)->setContent("{{ 'twig' }}")->url();
-        $this->templateDirPath = vfsStream::url($this->getTemplateDir());
+        $this->templateDirPath = $this->createTemporaryDirectory([$this->getTemplateName() => "{{ 'twig' }}"]);
+        $this->templatePath = Path::join($this->templateDirPath, $this->getTemplateName());
     }
 
     public function testExists(): void
@@ -101,10 +100,5 @@ final class TwigEngineTest extends TestCase
     private function getTemplateName(): string
     {
         return "$this->template.$this->extension";
-    }
-
-    private function getTemplateDir(): string
-    {
-        return 'testTemplateDir';
     }
 }
